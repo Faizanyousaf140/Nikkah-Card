@@ -2,7 +2,7 @@
 
 A mobile-first digital Nikkah invitation for Muhammad Abdullah and Javeria Shakeel. The envelope and **Scroll to the invitation** both jump to the first paper-style section. Guests can scratch the gold panel with a finger or mouse to uncover the date. The date is available to keyboard users and on the printed sheet. The second section contains the schedule, location, and family closing. All events are readable and the rose highlights each one as guests scroll.
 
-The short paper-opening sound plays once on arrival where the browser permits audio autoplay. When a browser requires interaction, the sound starts after the first tap, click, or key press.
+The short paper-opening sound plays once on arrival where the browser permits audio autoplay. When a browser requires interaction, a tap, scratch gesture, mouse press, or key press can start it.
 
 ## Run locally
 

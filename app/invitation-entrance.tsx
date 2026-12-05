@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
+const soundTriggers = ["mousedown", "pointerup", "touchend", "click", "keydown"];
+
 type InvitationEntranceProps = {
   children: ReactNode;
   title: string;
@@ -33,7 +35,7 @@ export default function InvitationEntrance({ children, title, groom, bride, open
     const audio = new Audio(soundSrc);
 
     function playSound() {
-      // Browsers that require user activation can retry from the first interaction.
+      if (audio.ended) return;
       void audio.play().catch(() => {});
     }
 
@@ -42,12 +44,15 @@ export default function InvitationEntrance({ children, title, groom, bride, open
     }
 
     function removeFallback() {
-      window.removeEventListener("click", playAfterInteraction, true);
-      window.removeEventListener("keydown", playAfterInteraction, true);
+      for (const event of soundTriggers) {
+        window.removeEventListener(event, playAfterInteraction, true);
+      }
     }
 
-    window.addEventListener("click", playAfterInteraction, true);
-    window.addEventListener("keydown", playAfterInteraction, true);
+    // A scratch or swipe can end without firing a click.
+    for (const event of soundTriggers) {
+      window.addEventListener(event, playAfterInteraction, { capture: true, passive: true });
+    }
     audio.addEventListener("playing", removeFallback, { once: true });
     playSound();
 

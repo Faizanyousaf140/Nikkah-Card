@@ -62,7 +62,7 @@ export const invitation = {
   },
   openLabel: "Open invitation",
   scrollLabel: "Scroll to the invitation",
-  openingSound: "/audio/paper-opening.wav",
+  openingSound: "/audio/paper-opening.wav?v=2",
 };
 
 export const coupleNames = `${couple.groom} & ${couple.bride}`;
