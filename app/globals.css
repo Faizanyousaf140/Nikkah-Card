@@ -382,6 +382,67 @@ body {
 
 .ceremony-heading { color: var(--gold-ink); }
 
+.scratch-date {
+  width: min(100%, 22.5rem);
+  margin: 0.5rem auto 0;
+}
+
+.scratch-area {
+  position: relative;
+  display: grid;
+  min-height: clamp(4.6rem, 14cqi, 6rem);
+  align-items: center;
+}
+
+.scratch-date-value:focus { outline: none; }
+
+.scratch-coating {
+  position: absolute;
+  inset: 0;
+}
+
+.scratch-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.scratch-canvas:active { cursor: grabbing; }
+.scratch-canvas:not([data-painted]) { background: #dfbd86; }
+.scratch-canvas[data-painted] + .scratch-instruction { visibility: hidden; }
+
+.scratch-instruction {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0.35rem;
+  color: #513223;
+  font: 600 0.78rem / 1.3 Georgia, serif;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.scratch-keyboard:focus-visible {
+  min-height: 2.75rem;
+  margin-top: 0.35rem;
+  padding-inline: 0.65rem;
+  color: var(--gold-ink);
+  font-size: 0.8rem;
+  outline: 2px solid var(--wine);
+  outline-offset: 2px;
+}
+
+.scratch-date[data-fallback] .scratch-coating,
+.scratch-date[data-fallback] .scratch-keyboard { display: none; }
+
+@media (scripting: none) {
+  .scratch-coating,
+  .scratch-keyboard { display: none; }
+}
+
 .ceremony-date {
   display: block;
   max-width: 22.5rem;
@@ -614,6 +675,8 @@ a.directions:hover { background: var(--paper-edge); }
   .card-presentation { display: block; min-height: 0; padding: 0; background: none; }
   .invitation-article { display: block; width: 100%; }
   .welcome-scene,
+  .scratch-coating,
+  .scratch-keyboard,
   .directions:disabled,
   #map-pending { display: none; }
 
@@ -633,6 +696,8 @@ a.directions:hover { background: var(--paper-edge); }
   .details-sheet .ornament-divider { margin-block: 4mm; }
   .couple-names { margin-top: 5mm; font-size: 42pt; }
   .invitation-copy { font-size: 10.5pt; line-height: 1.55; }
+  .scratch-date { margin-top: 0; }
+  .scratch-area { min-height: 0; }
   .location.has-entered,
   .closing.has-entered { animation: none; }
 }

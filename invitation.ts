@@ -51,6 +51,10 @@ export const invitation = {
   schedule,
   scheduleTitle: "Schedule of Events",
   scheduleNote: "Times will be added once confirmed.",
+  scratchDate: {
+    label: "Scratch to reveal the date",
+    keyboardLabel: "Show date",
+  },
   location: {
     title: "Location",
     directions: "View on Maps",

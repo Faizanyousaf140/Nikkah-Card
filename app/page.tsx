@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ceremonyDate, invitation } from "../invitation";
 import CeremonySchedule from "./ceremony-schedule";
 import InvitationEntrance from "./invitation-entrance";
+import ScratchDate from "./scratch-date";
 
 function Divider() {
   return <div className="ornament-divider" aria-hidden="true"><span /></div>;
@@ -28,15 +29,17 @@ function CeremonyDate() {
       <Divider />
       <div className="ceremony">
         <p className="small-heading ceremony-heading">{invitation.ceremony.label}</p>
-        <time className="ceremony-date" dateTime={ceremonyDate.iso}>
-          <span className="sr-only">{ceremonyDate.full}</span>
-          <span className="date-grid" aria-hidden="true">
-            <span className="date-side">{ceremonyDate.weekday}</span>
-            <span className="date-day">{ceremonyDate.day}</span>
-            <span className="date-side">{ceremonyDate.month}</span>
-          </span>
-          <span className="date-year" aria-hidden="true">{ceremonyDate.year}</span>
-        </time>
+        <ScratchDate label={invitation.scratchDate.label} keyboardLabel={invitation.scratchDate.keyboardLabel}>
+          <time className="ceremony-date" dateTime={ceremonyDate.iso}>
+            <span className="sr-only">{ceremonyDate.full}</span>
+            <span className="date-grid" aria-hidden="true">
+              <span className="date-side">{ceremonyDate.weekday}</span>
+              <span className="date-day">{ceremonyDate.day}</span>
+              <span className="date-side">{ceremonyDate.month}</span>
+            </span>
+            <span className="date-year" aria-hidden="true">{ceremonyDate.year}</span>
+          </time>
+        </ScratchDate>
       </div>
     </>
   );
