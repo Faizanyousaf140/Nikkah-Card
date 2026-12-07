@@ -100,7 +100,7 @@ function getCalendarDetails(): CalendarDetails | null {
 }
 
 export default function InvitationPage() {
-  const { couple, title, verse, blessing, hosts, message, namesJoiner, personalMessage, contact, bismillah, urdu, greeting, openLabel, scrollLabel, openingSound, nasheed, soundLabels, actions, rsvp } = invitation;
+  const { couple, title, verse, blessing, hosts, message, namesJoiner, personalMessage, contact, bismillah, urdu, greeting, openLabel, scrollLabel, nasheed, soundLabels, actions, rsvp } = invitation;
   const phone = contact.phone.replace(/[^\d+]/g, "").replace(/^0/, "+92");
   const deadline = formatCeremonyDate(rsvp.deadlineDate);
   const reply = rsvp.whatsappNumber && /^92\d{10}$/.test(rsvp.whatsappNumber) && rsvp.messageTemplate
@@ -108,7 +108,7 @@ export default function InvitationPage() {
     : null;
 
   return (
-    <InvitationEntrance soundSrc={openingSound} title={title} groom={couple.groom} bride={couple.bride} openLabel={openLabel} scrollLabel={scrollLabel}
+    <InvitationEntrance title={title} groom={couple.groom} bride={couple.bride} openLabel={openLabel} scrollLabel={scrollLabel}
       initials={couple.initials} nasheed={nasheed} soundLabels={soundLabels}>
       <article id="invitation" className="invitation-card invitation-sheet" aria-labelledby="invitation-heading" tabIndex={-1} data-scroll-reveal>
         <PaperFrame />

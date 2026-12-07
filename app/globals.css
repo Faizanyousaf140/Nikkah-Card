@@ -527,7 +527,7 @@ body { background: var(--backdrop); color: var(--ink); font-family: var(--font-t
 @media screen {
   .schedule-flow[data-sequenced]::after {
     display: block;
-    block-size: calc(clamp(7.5rem, 25svh, 12rem) * var(--schedule-steps));
+    block-size: calc(clamp(3.75rem, 10svh, 5rem) * var(--schedule-steps));
     content: "";
   }
   .schedule-flow[data-sequenced] .schedule-panel {
@@ -604,7 +604,7 @@ body { background: var(--backdrop); color: var(--ink); font-family: var(--font-t
   .certificate.has-entered .certificate-row dd { animation: card-arrival 510ms var(--row-delay) ease-out both; }
 
   .schedule-flow[data-sequenced] .schedule-event[data-active="true"] :is(.schedule-event-label, .schedule-event-time) {
-    animation: schedule-event-in 360ms ease-out both;
+    animation: schedule-event-in 280ms ease-out both;
   }
 
   @keyframes schedule-event-in {

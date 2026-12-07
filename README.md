@@ -2,7 +2,7 @@
 
 A mobile-first Baraat and Nikah invitation for Raza and Zunaira. The R & Z seal opens the envelope and takes guests to the verse, date, venue, schedule, and contact details. Guests can also scroll directly to the invitation. **Show date** is available alongside the scratch panel, and the printed card displays the date directly.
 
-The short paper-opening sound plays once where the browser permits it. An envelope tap, scratch gesture, mouse press, or key press can start it when browser activation is required. The envelope also starts a 38-second recording of the closing blessings from Muhammad Al Muqit's *Wedding*. The nasheed fades in after the paper sound and has a mute control. The track and AAC and MP3 sources are configured in `invitation.nasheed`.
+Opening the envelope starts a gentle recording of the closing blessings from Muhammad Al Muqit's *Wedding*. The 38-second nasheed fades in and has a mute control. Its AAC and MP3 sources are configured in `invitation.nasheed`.
 
 ## Run locally
 
@@ -45,7 +45,7 @@ npm run check:ready
 
 ## Vercel deployment
 
-The existing GitHub repository is connected to Vercel. Use the **Next.js** framework preset and set `INVITATION_URL` if using a custom public origin. Open the deployed invitation and its `/opengraph-image` URL before sharing. [Next.js on Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs)
+The GitHub repository deploys to the **wedding-invitation-from-tanveer** Vercel project with the **Next.js** preset. The production `INVITATION_URL` sets the public origin used by the canonical URL and share image. [Production invitation](https://wedding-invitation-from-tanveer.vercel.app/)
 
 WhatsApp may keep a previous link preview in its cache. For a revised preview, try sharing the URL with a new query parameter such as `?v=2`. The preview is shared across personalized guest links.
 

@@ -5,8 +5,6 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "re
 import { Monogram, Ornament } from "./stationery-art";
 import { useNasheed, type NasheedTrack } from "./use-nasheed";
 
-const soundTriggers = ["mousedown", "pointerup", "touchend", "click", "keydown"];
-
 type InvitationEntranceProps = {
   children: ReactNode;
   title: string;
@@ -14,20 +12,18 @@ type InvitationEntranceProps = {
   bride: string;
   openLabel: string;
   scrollLabel: string;
-  soundSrc: string;
   initials: readonly [string, string];
   nasheed: NasheedTrack | null;
   soundLabels: { play: string; mute: string };
 };
 
-export default function InvitationEntrance({ children, title, groom, bride, openLabel, scrollLabel, soundSrc, initials, nasheed, soundLabels }: InvitationEntranceProps) {
+export default function InvitationEntrance({ children, title, groom, bride, openLabel, scrollLabel, initials, nasheed, soundLabels }: InvitationEntranceProps) {
   const stageRef = useRef<HTMLElement>(null);
   const openingTimer = useRef(0);
   const hasOpened = useRef(false);
-  const paperSoundRef = useRef<HTMLAudioElement>(null);
   const nasheedRef = useRef<HTMLAudioElement>(null);
   const [opened, setOpened] = useState(false);
-  const music = useNasheed(nasheed, 1200, nasheedRef, paperSoundRef);
+  const music = useNasheed(nasheed, nasheedRef);
 
   useEffect(() => {
     const targets = stageRef.current?.querySelectorAll("[data-scroll-reveal]");
@@ -45,40 +41,6 @@ export default function InvitationEntrance({ children, title, groom, bride, open
       window.clearTimeout(openingTimer.current);
     };
   }, []);
-
-  useEffect(() => {
-    const audio = new Audio(soundSrc);
-    paperSoundRef.current = audio;
-
-    function playSound() {
-      if (audio.ended) return;
-      void audio.play().catch(() => {});
-    }
-
-    function playAfterInteraction(event: Event) {
-      if (event.isTrusted) playSound();
-    }
-
-    function removeFallback() {
-      for (const event of soundTriggers) {
-        window.removeEventListener(event, playAfterInteraction, true);
-      }
-    }
-
-    // A scratch or swipe can end without firing a click.
-    for (const event of soundTriggers) {
-      window.addEventListener(event, playAfterInteraction, { capture: true, passive: true });
-    }
-    audio.addEventListener("playing", removeFallback, { once: true });
-    playSound();
-
-    return () => {
-      removeFallback();
-      audio.removeEventListener("playing", removeFallback);
-      audio.pause();
-      paperSoundRef.current = null;
-    };
-  }, [soundSrc]);
 
   function showInvitation(behavior: ScrollBehavior) {
     window.clearTimeout(openingTimer.current);

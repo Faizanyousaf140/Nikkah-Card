@@ -6,11 +6,8 @@ export type NasheedTrack = { title: string; artist: string; sources: readonly st
 
 export function useNasheed(
   track: NasheedTrack | null,
-  delay: number,
   audioRef: RefObject<HTMLAudioElement | null>,
-  paperSoundRef: RefObject<HTMLAudioElement | null>,
 ) {
-  const timer = useRef(0);
   const fadeTimer = useRef(0);
   const playback = useRef(0);
   const [playing, setPlaying] = useState(false);
@@ -22,7 +19,6 @@ export function useNasheed(
     function pauseHidden() {
       if (document.hidden && audio) {
         playback.current += 1;
-        window.clearTimeout(timer.current);
         window.clearTimeout(fadeTimer.current);
         audio.pause();
         setPlaying(false);
@@ -31,7 +27,6 @@ export function useNasheed(
     document.addEventListener("visibilitychange", pauseHidden);
     return () => {
       playback.current += 1;
-      window.clearTimeout(timer.current);
       window.clearTimeout(fadeTimer.current);
       document.removeEventListener("visibilitychange", pauseHidden);
       audio.pause();
@@ -61,27 +56,14 @@ export function useNasheed(
     if (fromEnvelope) {
       try { if (sessionStorage.getItem("baraat-nasheed-muted") === "true") return; } catch {}
     }
-    window.clearTimeout(timer.current);
     window.clearTimeout(fadeTimer.current);
     const request = ++playback.current;
     audio.volume = 0;
-    audio.muted = fromEnvelope;
+    audio.muted = false;
     setPlaying(true);
     void audio.play().then(() => {
-      if (request !== playback.current) return;
-      const fadeIn = () => {
-        if (request !== playback.current || audio.paused || document.hidden) return;
-        const paperSound = paperSoundRef.current;
-        if (paperSound && !paperSound.paused && !paperSound.ended) {
-          timer.current = window.setTimeout(fadeIn, 100);
-          return;
-        }
-        if (fromEnvelope) audio.currentTime = 0;
-        audio.muted = false;
-        ramp(audio, 0.35, 2000);
-      };
-      if (fromEnvelope) timer.current = window.setTimeout(fadeIn, delay);
-      else fadeIn();
+      if (request !== playback.current || audio.paused || document.hidden) return;
+      ramp(audio, 0.35, 2000);
       if ("mediaSession" in navigator && typeof MediaMetadata === "function") {
         navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: track.artist });
       }
@@ -97,7 +79,6 @@ export function useNasheed(
     if (!audio) return;
     if (playing) {
       playback.current += 1;
-      window.clearTimeout(timer.current);
       setPlaying(false);
       remember(true);
       ramp(audio, 0, 600, () => { audio.muted = true; audio.pause(); });

@@ -1,6 +1,6 @@
 ﻿# Baraat invitation design brief
 
-Create a Baraat invitation for Raza and Zunaira using the typography, ivory and gold paper, wine accents, roses, and interactive envelope of the supplied [reference invitation](https://nikkah-card-ten.vercel.app/). Keep the existing date reveal, paper sound, scroll-highlighted schedule, responsive layout, sharing, and print features.
+Create a Baraat invitation for Raza and Zunaira using ivory and gold paper, wine accents, roses, and an interactive envelope. Include a date reveal, a compact scroll-linked schedule, gentle nasheed audio, and responsive sharing and print layouts. [Live invitation](https://wedding-invitation-from-tanveer.vercel.app/)
 
 ## Wedding details
 
@@ -24,7 +24,7 @@ With the blessings of Almighty Allah,
 
 **Mr. & Mrs. Muhammad Tanveer**
 
-cordially invite you to celebrate the wedding festivities of their beloved daughter
+cordially invite you to celebrate the Marriage Ceremony of their beloved daughter
 
 **Zunaira**
 

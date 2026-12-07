@@ -152,7 +152,6 @@ export default function ScratchDate({ children, label, keyboardLabel, countdown 
   function revealFromScratch() {
     if (revealed) return;
     setRevealed(true);
-    if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) navigator.vibrate?.(10);
   }
 
   function revealWithKeyboard() {

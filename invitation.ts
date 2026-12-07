@@ -78,7 +78,7 @@ export const invitation = {
     reference: "Surah Ar-Rum (30:21)",
   },
   blessing: "With the blessings of Almighty Allah,",
-  message: "cordially invite you to celebrate the marriage of their beloved daughter",
+  message: "cordially invite you to celebrate the Marriage Ceremony of their beloved daughter",
   namesJoiner: "with",
   personalMessage: "Join us for a celebration filled with love, happiness, and blessings.",
   contact: {
@@ -107,7 +107,6 @@ export const invitation = {
   },
   openLabel: "Open invitation",
   scrollLabel: "Read the invitation",
-  openingSound: "/audio/paper-opening.wav?v=2",
   nasheed: {
     title: "Wedding",
     artist: "Muhammad Al Muqit",

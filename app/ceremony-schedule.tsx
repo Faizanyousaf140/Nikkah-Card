@@ -37,7 +37,7 @@ export default function CeremonySchedule({ events, date, title, pendingNote, urd
         const travel = Math.min(flow.offsetHeight - panel.offsetHeight, scrolled + remaining);
         if (travel <= 0) return;
         const progress = scrolled / travel;
-        const next = Math.floor(progress * events.length);
+        const next = Math.round(progress * (events.length - 1));
         setActiveEvent(Math.min(events.length - 1, Math.max(0, next)));
       });
     };
