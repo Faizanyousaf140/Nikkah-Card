@@ -15,7 +15,7 @@ The date formatter confirmed Friday, 19 March 2027. The event runs from 8:00 PM 
 | Envelope and date | Mobile and desktop animation frames confirmed that the letter starts in the pocket, clears the open flap, and expands before navigation. WebKit playback moved focus to the card heading. Touch scratching and the keyboard fallback revealed 19 March 2027. Reduced-motion and script-free navigation passed. |
 | Audio | Opening the envelope fades in the closing blessings from Muhammad Al Muqit's *Wedding*. Scratch and scroll stayed silent before the envelope opened. The nasheed played continuously through the schedule, and mute and resume passed in Chromium and WebKit. |
 | Timeline | Arrival, Dinner and Rukhsati appeared one at a time in both directions. The tested phone, tablet and desktop layouts used 148–160 px of extra scroll travel. The 10:00 PM label remains smaller, and print and script-free layouts show the full schedule. |
-| Directions and contact | View Location uses the supplied Google Maps URL. The short link resolved to the Kareem Palace Marquee destination. Muhammad Tanveer appears before the underlined phone link, which resolves to tel:+923007281820. |
+| Directions and contact | View Location uses the supplied Google Maps URL. The short link resolved to the Kareem Palace Marquee destination. Muhammad Tanveer appears before the phone number, which links to tel:+923007281820. |
 | Calendar | The downloaded baraat.ics and the Google Calendar link both use 15:00 to 17:00 UTC on 19 March 2027, corresponding to 8:00 to 10:00 PM in Pakistan. |
 | Print and share preview | The A4 export fits on one page with the Marriage Ceremony wording, names, schedule, venue, and contact. The 1200 × 630 share image also uses Raza and Zunaira. |
 
