@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { Monogram } from "./stationery-art";
+import { useNasheed, type NasheedTrack } from "./use-nasheed";
 
 const soundTriggers = ["mousedown", "pointerup", "touchend", "click", "keydown"];
 
@@ -12,10 +15,19 @@ type InvitationEntranceProps = {
   openLabel: string;
   scrollLabel: string;
   soundSrc: string;
+  initials: readonly [string, string];
+  nasheed: NasheedTrack | null;
+  soundLabels: { play: string; mute: string };
 };
 
-export default function InvitationEntrance({ children, title, groom, bride, openLabel, scrollLabel, soundSrc }: InvitationEntranceProps) {
+export default function InvitationEntrance({ children, title, groom, bride, openLabel, scrollLabel, soundSrc, initials, nasheed, soundLabels }: InvitationEntranceProps) {
   const stageRef = useRef<HTMLElement>(null);
+  const openingTimer = useRef(0);
+  const hasOpened = useRef(false);
+  const paperSoundRef = useRef<HTMLAudioElement>(null);
+  const nasheedRef = useRef<HTMLAudioElement>(null);
+  const [opened, setOpened] = useState(false);
+  const music = useNasheed(nasheed, 1200, nasheedRef, paperSoundRef);
 
   useEffect(() => {
     const targets = stageRef.current?.querySelectorAll("[data-scroll-reveal]");
@@ -28,11 +40,15 @@ export default function InvitationEntrance({ children, title, groom, bride, open
     }, { rootMargin: "0px 0px -9% 0px" });
     targets?.forEach((target) => observer.observe(target));
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(openingTimer.current);
+    };
   }, []);
 
   useEffect(() => {
     const audio = new Audio(soundSrc);
+    paperSoundRef.current = audio;
 
     function playSound() {
       if (audio.ended) return;
@@ -60,12 +76,41 @@ export default function InvitationEntrance({ children, title, groom, bride, open
       removeFallback();
       audio.removeEventListener("playing", removeFallback);
       audio.pause();
+      paperSoundRef.current = null;
     };
   }, [soundSrc]);
+
+  function openEnvelope(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (openingTimer.current) {
+      event.preventDefault();
+      return;
+    }
+    if (hasOpened.current) return;
+    hasOpened.current = true;
+    setOpened(true);
+    music.start(true);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    event.preventDefault();
+    openingTimer.current = window.setTimeout(() => {
+      openingTimer.current = 0;
+      const card = document.getElementById("invitation");
+      const heading = document.getElementById("invitation-heading");
+      if (!card) return;
+      if (window.location.hash !== "#invitation") window.history.pushState(null, "", "#invitation");
+      heading?.focus({ preventScroll: true });
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 1050);
+  }
 
   return (
     <main className="invitation-stage" ref={stageRef}>
       <section className="welcome-scene" aria-labelledby="welcome-heading">
+        <picture className="welcome-paper">
+          <source media="(max-width: 38rem)" srcSet="/art/welcome-ivory-mobile.webp" />
+          <Image src="/art/welcome-ivory.webp" alt="" fill unoptimized loading="eager" fetchPriority="high" />
+        </picture>
         <div className="welcome-content">
           <p className="small-heading welcome-kicker">{title}</p>
           <h1 className="welcome-names" id="welcome-heading">
@@ -73,10 +118,17 @@ export default function InvitationEntrance({ children, title, groom, bride, open
             <span className="welcome-ampersand">&amp;</span>{" "}
             <span>{bride}</span>
           </h1>
-          <a className="welcome-envelope" href="#invitation" aria-label={openLabel}>
+          <a className="welcome-envelope" href="#invitation" aria-label={openLabel} role="button" data-open={opened}
+            onClick={openEnvelope} onKeyDown={(event) => {
+              if (event.key === " ") { event.preventDefault(); event.currentTarget.click(); }
+            }}
+          >
+            <span className="envelope-letter" aria-hidden="true"><Monogram initials={initials} /></span>
             <span className="envelope-pocket" aria-hidden="true" />
             <span className="envelope-flap" aria-hidden="true" />
-            <span className="envelope-seal" aria-hidden="true"><span className="geometric-star" /></span>
+            <span className="envelope-seal" aria-hidden="true">
+              <Monogram initials={initials} />
+            </span>
           </a>
           <a className="welcome-scroll" href="#invitation">{scrollLabel}<span className="scroll-chevron" aria-hidden="true" /></a>
         </div>
@@ -84,6 +136,18 @@ export default function InvitationEntrance({ children, title, groom, bride, open
       <div className="card-presentation">
         {children}
       </div>
+      {nasheed && (
+        <>
+          <audio hidden preload="none" loop ref={nasheedRef} onError={music.onError}>
+            {nasheed.sources.map((source) => <source key={source} src={source} />)}
+          </audio>
+          {opened && music.available && (
+            <button type="button" className="nasheed-control" aria-pressed={music.playing} onClick={music.toggle}>
+              {music.playing ? soundLabels.mute : soundLabels.play}
+            </button>
+          )}
+        </>
+      )}
     </main>
   );
 }

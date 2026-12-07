@@ -23,7 +23,7 @@ export default async function OpenGraphImage() {
           <img src={roseSrc} alt="" width={250} height={250} style={{ position: "absolute", top: 4, left: 4, objectFit: "contain" }} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={roseSrc} alt="" width={250} height={250} style={{ position: "absolute", bottom: 4, right: 4, objectFit: "contain", transform: "rotate(180deg)" }} />
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", maxWidth: 950, color: "#642c3a", textAlign: "center", fontFamily: "Cormorant", fontWeight: 600 }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", maxWidth: 950, color: "#745322", textAlign: "center", fontFamily: "Cormorant", fontWeight: 600 }}>
             <div style={{ color: "#795729", fontSize: 28, textTransform: "uppercase", letterSpacing: 5, marginBottom: 15 }}>{invitation.title}</div>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", fontSize: 91, lineHeight: 0.93 }}>
               <div>{invitation.couple.groom}</div>

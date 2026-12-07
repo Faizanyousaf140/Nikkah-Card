@@ -5,3 +5,5 @@
 *.tsbuildinfo
 *.log
 .env*
+/guests.csv
+/guests-output.csv

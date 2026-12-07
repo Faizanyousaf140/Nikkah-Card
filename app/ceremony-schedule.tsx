@@ -1,15 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { ScheduleEvent } from "../invitation";
+import { formatLocalTime, type ScheduleEvent } from "../invitation";
+import { GuestText } from "./guest";
 
 type CeremonyScheduleProps = {
   events: ScheduleEvent[];
+  date: { iso: string; full: string } | null;
   title: string;
   pendingNote: string;
+  urdu?: Record<string, string>;
 };
 
-export default function CeremonySchedule({ events, title, pendingNote }: CeremonyScheduleProps) {
+export default function CeremonySchedule({ events, date, title, pendingNote, urdu }: CeremonyScheduleProps) {
   const scheduleRef = useRef<HTMLOListElement>(null);
   const [activeEvent, setActiveEvent] = useState(0);
 
@@ -57,18 +60,18 @@ export default function CeremonySchedule({ events, title, pendingNote }: Ceremon
 
   return (
     <section className="schedule" aria-labelledby="schedule-heading">
-      <span className="geometric-star" aria-hidden="true" />
-      <h2 id="schedule-heading" className="section-heading">{title}</h2>
+      <h4 id="schedule-heading" className="small-heading">{title}</h4>
+      {date && <time className="schedule-date" dateTime={date.iso}>{date.full}</time>}
       <ol className="schedule-list" role="list" ref={scheduleRef}>
         {events.map((event, index) => (
           <li className="schedule-event" key={`${event.label}-${index}`} data-active={index === activeEvent}>
             <span className="schedule-marker" aria-hidden="true" />
-            <span className="schedule-event-label">{event.label}</span>
-            {event.time && <span className="schedule-event-time">{event.time}</span>}
+            <span className="schedule-event-label"><GuestText english={event.label} urdu={urdu?.[event.id]} /></span>
+            {formatLocalTime(event.time) && <span className="schedule-event-time">{formatLocalTime(event.time)}</span>}
           </li>
         ))}
       </ol>
-      {events.some((event) => !event.time) && <p className="details-note">{pendingNote}</p>}
+      {events.some((event) => !formatLocalTime(event.time)) && <p className="details-note">{pendingNote}</p>}
     </section>
   );
 }
