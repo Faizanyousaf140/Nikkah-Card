@@ -53,10 +53,7 @@ function CeremonyDetails() {
   const startTime = formatLocalTime(ceremony.time);
   const endTime = formatLocalTime(ceremony.endTime);
   const timeRange = startTime && (
-    <>
-      {startTime}
-      {endTime && <> – <span className="ceremony-end-time">{endTime}</span></>}
-    </>
+    <span className="ceremony-time-range">{startTime}{endTime && ` – ${endTime}`}</span>
   );
   const rows = [
     { label: certificate.time, value: timeRange },

@@ -443,7 +443,7 @@ body { background: var(--backdrop); color: var(--ink); font-family: var(--font-t
 }
 .certificate-row dt { color: var(--gold-ink); font-size: 0.69rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; }
 .certificate-row dd { color: var(--wine); font: 600 clamp(1.19rem, 4.05cqi, 1.52rem) / 1.25 var(--font-display); white-space: pre-line; overflow-wrap: anywhere; }
-.ceremony-end-time { color: var(--muted); font-size: 0.83em; white-space: nowrap; }
+.ceremony-time-range { font-size: clamp(1rem, 5.35cqi, 1em); font-variant-numeric: lining-nums; }
 
 .schedule { margin-top: 0.95rem; }
 .schedule-date { display: block; margin-top: 0.25rem; color: var(--gold-ink); font: 600 1.17rem / 1.2 var(--font-display); }
