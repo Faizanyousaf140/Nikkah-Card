@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { formatLocalTime, type ScheduleEvent } from "../invitation";
 import { GuestText } from "./guest";
 
@@ -13,14 +13,16 @@ type CeremonyScheduleProps = {
 };
 
 export default function CeremonySchedule({ events, date, title, pendingNote, urdu }: CeremonyScheduleProps) {
-  const scheduleRef = useRef<HTMLOListElement>(null);
+  const flowRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const [activeEvent, setActiveEvent] = useState(0);
 
   useEffect(() => {
-    const schedule = scheduleRef.current;
-    if (!schedule || events.length < 2) return;
+    const flow = flowRef.current;
+    const panel = panelRef.current;
+    if (!flow || !panel || events.length < 2) return;
 
-    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    flow.setAttribute("data-sequenced", "");
     let frame = 0;
 
     const update = () => {
@@ -28,31 +30,27 @@ export default function CeremonySchedule({ events, date, title, pendingNote, urd
 
       frame = requestAnimationFrame(() => {
         frame = 0;
-        schedule.toggleAttribute("data-sequenced", motion.matches);
-        if (!motion.matches) return;
-
+        const stickyTop = Number.parseFloat(getComputedStyle(panel).top);
+        const scrolled = stickyTop - flow.getBoundingClientRect().top;
         const remaining = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
-        // Make the final row reachable even when the schedule is close to the page end.
-        const listBottomAtEnd = schedule.getBoundingClientRect().bottom - remaining;
-        const readingLine = Math.max(window.innerHeight * 0.46, listBottomAtEnd - 1);
-        const next = Array.from(schedule.children).findIndex(
-          (row) => row.getBoundingClientRect().bottom > readingLine,
-        );
-        setActiveEvent(next < 0 ? events.length - 1 : next);
+        // Tall viewports can reach the page end before the timeline unpins.
+        const travel = Math.min(flow.offsetHeight - panel.offsetHeight, scrolled + remaining);
+        if (travel <= 0) return;
+        const progress = scrolled / travel;
+        const next = Math.floor(progress * events.length);
+        setActiveEvent(Math.min(events.length - 1, Math.max(0, next)));
       });
     };
 
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
-    motion.addEventListener("change", update);
 
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
-      motion.removeEventListener("change", update);
-      schedule.removeAttribute("data-sequenced");
+      flow.removeAttribute("data-sequenced");
     };
   }, [events.length]);
 
@@ -60,17 +58,24 @@ export default function CeremonySchedule({ events, date, title, pendingNote, urd
 
   return (
     <section className="schedule" aria-labelledby="schedule-heading">
-      <h4 id="schedule-heading" className="small-heading">{title}</h4>
-      {date && <time className="schedule-date" dateTime={date.iso}>{date.full}</time>}
-      <ol className="schedule-list" role="list" ref={scheduleRef}>
-        {events.map((event, index) => (
-          <li className="schedule-event" key={`${event.label}-${index}`} data-active={index === activeEvent}>
-            <span className="schedule-marker" aria-hidden="true" />
-            <span className="schedule-event-label"><GuestText english={event.label} urdu={urdu?.[event.id]} /></span>
-            {formatLocalTime(event.time) && <span className="schedule-event-time">{formatLocalTime(event.time)}</span>}
-          </li>
-        ))}
-      </ol>
+      <div className="schedule-flow" ref={flowRef} style={{ "--schedule-steps": events.length - 1 } as CSSProperties}>
+        <div className="schedule-panel" ref={panelRef}>
+          <h4 id="schedule-heading" className="small-heading">{title}</h4>
+          {date && <time className="schedule-date" dateTime={date.iso}>{date.full}</time>}
+          <ol className="schedule-list" role="list">
+            {events.map((event, index) => {
+              const time = formatLocalTime(event.time);
+              return (
+                <li className="schedule-event" key={event.id} data-event={event.id} data-active={index === activeEvent}>
+                  <span className="schedule-marker" aria-hidden="true" />
+                  <span className="schedule-event-label"><GuestText english={event.label} urdu={urdu?.[event.id]} /></span>
+                  {time && <span className="schedule-event-time">{time}</span>}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
       {events.some((event) => !formatLocalTime(event.time)) && <p className="details-note">{pendingNote}</p>}
     </section>
   );

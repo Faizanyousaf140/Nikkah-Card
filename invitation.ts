@@ -75,12 +75,12 @@ export const invitation = {
   verse: {
     arabic: "وَجَعَلَ بَيْنَكُم مَّوَدَّةًۭ وَرَحْمَةً",
     translation: "And He placed between you affection and mercy.",
-    reference: "Surah Ar-Rum (30:21, excerpt)",
+    reference: "Surah Ar-Rum (30:21)",
   },
   blessing: "With the blessings of Almighty Allah,",
-  message: "cordially invite you to celebrate the wedding festivities of their beloved daughter",
+  message: "cordially invite you to celebrate the marriage of their beloved daughter",
   namesJoiner: "with",
-  personalMessage: "Join us as we celebrate their special day filled with love, happiness and blessings.",
+  personalMessage: "Join us for a celebration filled with love, happiness, and blessings.",
   contact: {
     label: "For further information, please contact:",
     phone: "0300-7281820",

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { Monogram } from "./stationery-art";
+import { Monogram, Ornament } from "./stationery-art";
 import { useNasheed, type NasheedTrack } from "./use-nasheed";
 
 const soundTriggers = ["mousedown", "pointerup", "touchend", "click", "keydown"];
@@ -80,6 +80,17 @@ export default function InvitationEntrance({ children, title, groom, bride, open
     };
   }, [soundSrc]);
 
+  function showInvitation(behavior: ScrollBehavior) {
+    window.clearTimeout(openingTimer.current);
+    openingTimer.current = 0;
+    const card = document.getElementById("invitation");
+    const heading = document.getElementById("invitation-heading");
+    if (!card) return;
+    if (window.location.hash !== "#invitation") window.history.pushState(null, "", "#invitation");
+    heading?.focus({ preventScroll: true });
+    card.scrollIntoView({ behavior, block: "start" });
+  }
+
   function openEnvelope(event: MouseEvent<HTMLAnchorElement>) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (openingTimer.current) {
@@ -87,26 +98,21 @@ export default function InvitationEntrance({ children, title, groom, bride, open
       return;
     }
     if (hasOpened.current) return;
+    event.preventDefault();
     hasOpened.current = true;
     setOpened(true);
     music.start(true);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    event.preventDefault();
-    openingTimer.current = window.setTimeout(() => {
-      openingTimer.current = 0;
-      const card = document.getElementById("invitation");
-      const heading = document.getElementById("invitation-heading");
-      if (!card) return;
-      if (window.location.hash !== "#invitation") window.history.pushState(null, "", "#invitation");
-      heading?.focus({ preventScroll: true });
-      card.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 1050);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      showInvitation("instant");
+      return;
+    }
+    // Preserve navigation even if the letter animation is interrupted.
+    openingTimer.current = window.setTimeout(() => showInvitation("smooth"), 2200);
   }
 
   return (
     <main className="invitation-stage" ref={stageRef}>
-      <section className="welcome-scene" aria-labelledby="welcome-heading">
+      <section className="welcome-scene" aria-labelledby="welcome-heading" data-envelope-open={opened}>
         <picture className="welcome-paper">
           <source media="(max-width: 38rem)" srcSet="/art/welcome-ivory-mobile.webp" />
           <Image src="/art/welcome-ivory.webp" alt="" fill unoptimized loading="eager" fetchPriority="high" />
@@ -123,9 +129,21 @@ export default function InvitationEntrance({ children, title, groom, bride, open
               if (event.key === " ") { event.preventDefault(); event.currentTarget.click(); }
             }}
           >
-            <span className="envelope-letter" aria-hidden="true"><Monogram initials={initials} /></span>
+            <span className="envelope-letter" aria-hidden="true" onAnimationEnd={(event) => {
+              if (event.target === event.currentTarget && openingTimer.current) showInvitation("smooth");
+            }}>
+              <span className="letter-print">
+                <Monogram initials={initials} />
+                <span className="letter-title" data-print={title} />
+                <span className="letter-names" data-print={`${groom} & ${bride}`} />
+                <Ornament />
+              </span>
+            </span>
             <span className="envelope-pocket" aria-hidden="true" />
-            <span className="envelope-flap" aria-hidden="true" />
+            <span className="envelope-flap" aria-hidden="true">
+              <span className="envelope-flap-front" />
+              <span className="envelope-flap-lining" />
+            </span>
             <span className="envelope-seal" aria-hidden="true">
               <Monogram initials={initials} />
             </span>

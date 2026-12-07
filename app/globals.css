@@ -107,19 +107,36 @@ body { background: var(--backdrop); color: var(--ink); font-family: var(--font-t
 }
 
 .envelope-letter {
-  z-index: 1;
-  inset: 4% 9% 5%;
-  display: grid;
-  place-items: start center;
-  border: 1px solid var(--gold-line);
-  padding-top: 0.85rem;
+  z-index: 2;
+  inset: 6% 8% 5%;
+  border: 1px solid #cdb287;
+  border-radius: 0.12rem;
   background: var(--paper);
-  box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px #d2b789;
+  box-shadow: 0 0.42rem 1.1rem #63402f40;
+  transform-origin: center bottom;
 }
 
-.envelope-letter .monogram { color: var(--gold-ink); font-size: 1.8rem; }
+.letter-print {
+  position: relative;
+  display: grid;
+  height: 100%;
+  align-content: center;
+  justify-items: center;
+  gap: 0.25rem;
+  overflow: clip;
+  padding: 0.4rem;
+  background: radial-gradient(ellipse at top, #fffaf1, transparent 86%), var(--paper);
+  box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px #cdb287, inset 0 0 0 8px var(--paper), inset 0 0 0 9px #e6d2b6;
+}
+
+.letter-print .monogram { color: var(--gold-ink); font-size: clamp(0.95rem, 4vw, 1.45rem); }
+.letter-print .flourish { width: 42%; margin: 0.17rem 0 0; }
+.letter-title { color: var(--wine); font-size: 0.52rem; font-weight: 650; letter-spacing: 0.19em; text-transform: uppercase; }
+.letter-names { color: var(--gold-ink); font: 600 clamp(1.05rem, 4.2vw, 1.45rem) / 1.03 var(--font-display); }
+.letter-print [data-print]::before { content: attr(data-print); }
+
 .envelope-pocket {
-  z-index: 2;
+  z-index: 3;
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
@@ -136,16 +153,29 @@ body { background: var(--backdrop); color: var(--ink); font-family: var(--font-t
 }
 
 .envelope-flap {
-  z-index: 3;
+  z-index: 4;
   inset: 0 0 31%;
-  border-radius: inherit;
-  background: linear-gradient(157deg, #fffaed 5%, #f5e6cb 61%, #dcc191);
-  clip-path: polygon(0 0, 100% 0, 53% 96%, 50% 100%, 47% 96%);
   transform-origin: top center;
+  transform-style: preserve-3d;
+}
+
+.envelope-flap-front, .envelope-flap-lining {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  clip-path: polygon(0 0, 100% 0, 53% 96%, 50% 100%, 47% 96%);
+  backface-visibility: hidden;
+}
+
+.envelope-flap-front { background: linear-gradient(157deg, #fffaed 5%, #f5e6cb 61%, #dcc191); }
+.envelope-flap-lining {
+  background: repeating-linear-gradient(54deg, #a4774316 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(-54deg, #a4774316 0 1px, transparent 1px 7px), linear-gradient(#ead2aa, #fff1d7);
+  transform: rotateY(180deg);
 }
 
 .envelope-seal {
-  z-index: 4;
+  z-index: 5;
   top: 62%;
   left: 50%;
   display: grid;
@@ -213,7 +243,7 @@ body { background: var(--backdrop); color: var(--ink); font-family: var(--font-t
   position: relative;
   isolation: isolate;
   width: min(100%, 49rem);
-  overflow: hidden;
+  overflow: clip;
   container-type: inline-size;
   scroll-margin-top: clamp(0.6rem, 3vw, 2rem);
   border: 1px solid #d0ad76;
@@ -414,6 +444,7 @@ body { background: var(--backdrop); color: var(--ink); font-family: var(--font-t
 }
 .certificate-row dt { color: var(--gold-ink); font-size: 0.69rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; }
 .certificate-row dd { color: var(--wine); font: 600 clamp(1.19rem, 4.05cqi, 1.52rem) / 1.25 var(--font-display); white-space: pre-line; overflow-wrap: anywhere; }
+.ceremony-end-time { color: var(--muted); font-size: 0.83em; white-space: nowrap; }
 
 .schedule { margin-top: 0.95rem; }
 .schedule-date { display: block; margin-top: 0.25rem; color: var(--gold-ink); font: 600 1.17rem / 1.2 var(--font-display); }
@@ -429,6 +460,7 @@ body { background: var(--backdrop); color: var(--ink); font-family: var(--font-t
 .schedule-marker::before { width: 0.34rem; height: 0.34rem; background: var(--gold-ink); transform: rotate(45deg); content: ""; }
 .schedule-event-label { color: var(--wine); font: 600 clamp(1.29rem, 4.7cqi, 1.7rem) / 1.2 var(--font-display); overflow-wrap: anywhere; }
 .schedule-event-time { color: var(--gold-ink); font-size: clamp(0.73rem, 2.35cqi, 0.9rem); font-weight: 650; text-align: right; }
+.schedule-event[data-event="rukhsati"] .schedule-event-time { color: var(--muted); font-size: clamp(0.65rem, 2.1cqi, 0.8rem); font-weight: 600; }
 .details-note { margin-top: 0.42rem; color: var(--muted); font-size: 0.77rem; line-height: 1.5; }
 .certificate > .details-note { margin-top: 0.65rem; }
 
@@ -452,19 +484,30 @@ body { background: var(--backdrop); color: var(--ink); font-family: var(--font-t
 .actions-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.42rem; }
 .rsvp-action { margin-bottom: 0.6rem; }
 .copy-url { width: min(100%, 25rem); margin-top: 0.35rem; border: 1px solid var(--gold-line); padding: 0.5rem; font-size: 0.78rem; }
-.contact-link {
+.contact-line {
   display: inline-flex;
-  min-height: 3rem;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  column-gap: 0.45rem;
+  column-gap: 0.62rem;
   color: var(--wine);
-  font: 600 clamp(1.18rem, 4.55cqi, 1.75rem) / 1.25 var(--font-display);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+  font-style: normal;
 }
-.contact-link span { white-space: nowrap; }
+.contact-name {
+  font: 600 clamp(1.18rem, 4.55cqi, 1.75rem) / 1.25 var(--font-display);
+}
+.contact-phone {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font: 600 clamp(0.87rem, 3cqi, 1.02rem) / 1.25 var(--font-text);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.015em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  white-space: nowrap;
+}
 
 .nasheed-control {
   position: fixed;
@@ -482,13 +525,55 @@ body { background: var(--backdrop); color: var(--ink); font-family: var(--font-t
   cursor: pointer;
 }
 
+@media screen {
+  .schedule-flow[data-sequenced]::after {
+    display: block;
+    block-size: calc(clamp(7.5rem, 25svh, 12rem) * var(--schedule-steps));
+    content: "";
+  }
+  .schedule-flow[data-sequenced] .schedule-panel {
+    position: sticky;
+    top: max(1rem, calc(50svh - 6rem));
+    display: flow-root;
+  }
+  .schedule-flow[data-sequenced] .schedule-event[data-active="false"] :is(.schedule-event-label, .schedule-event-time) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .schedule-flow[data-sequenced] .schedule-event[data-active="true"]::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0.08rem -0.15rem;
+    border-radius: 0.16rem;
+    background: #ebd6b48c;
+    content: "";
+  }
+  .schedule-flow[data-sequenced] .schedule-event[data-active="true"] .schedule-marker::after {
+    position: absolute;
+    inset: -0.14rem;
+    border-radius: 50%;
+    background: #f8ecd8 url("/art/schedule-rose.webp") center / contain no-repeat;
+    content: "";
+  }
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .welcome-content { animation: card-arrival 620ms ease-out both; }
+  .welcome-scene[data-envelope-open="true"] :is(.welcome-kicker, .welcome-names) { animation: welcome-heading-out 440ms ease both; }
   .welcome-envelope:active .envelope-seal { transform: translate(-50%, -50%) scale(0.96); }
-  .welcome-envelope[data-open="true"] .envelope-seal { animation: seal-release 420ms ease both; }
-  .welcome-envelope[data-open="true"] .envelope-flap { animation: flap-open 640ms 120ms cubic-bezier(.23,.62,.24,1) both; }
-  .welcome-envelope[data-open="true"] .envelope-letter { animation: letter-rise 600ms 430ms ease-out both; }
+  .welcome-envelope[data-open="true"] .envelope-seal { animation: seal-release 390ms ease both; }
+  .welcome-envelope[data-open="true"] .envelope-flap { animation: flap-open 675ms 125ms cubic-bezier(.38,.16,.25,1) both; }
+  .welcome-envelope[data-open="true"] .envelope-letter { animation: letter-rise 1150ms 490ms both; }
+  .welcome-envelope[data-open="true"] .letter-print::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, #fffef3b0 50%, transparent 68%);
+    opacity: 0;
+    animation: letter-sheen 540ms 1000ms ease both;
+    pointer-events: none;
+    content: "";
+  }
   .scratch-date[data-visible]:not([data-interacted]):not([data-revealed="true"]) .scratch-coating::after {
     position: absolute;
     inset: 0;
@@ -519,28 +604,14 @@ body { background: var(--backdrop); color: var(--ink); font-family: var(--font-t
   .invitation-sheet.has-entered .floral-top { animation: floral-arrival 780ms ease-out both; }
   .certificate.has-entered .certificate-row dd { animation: card-arrival 510ms var(--row-delay) ease-out both; }
 
-  .schedule-list[data-sequenced] .schedule-event::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0.08rem -0.15rem;
-    border-radius: 0.16rem;
-    background: #ebd6b48c;
-    opacity: 0;
-    transition: opacity 275ms ease;
-    content: "";
+  .schedule-flow[data-sequenced] .schedule-event[data-active="true"] :is(.schedule-event-label, .schedule-event-time) {
+    animation: schedule-event-in 360ms ease-out both;
   }
-  .schedule-list[data-sequenced] .schedule-marker::after {
-    position: absolute;
-    inset: -0.14rem;
-    border-radius: 50%;
-    background: #f8ecd8 url("/art/schedule-rose.webp") center / contain no-repeat;
-    opacity: 0;
-    transform: scale(0.75);
-    transition: opacity 245ms ease, transform 280ms ease;
-    content: "";
+
+  @keyframes schedule-event-in {
+    from { opacity: 0; transform: translateY(0.34rem); }
+    to { opacity: 1; transform: translateY(0); }
   }
-  .schedule-list[data-sequenced] .schedule-event[data-active="true"]::before,
-  .schedule-list[data-sequenced] .schedule-event[data-active="true"] .schedule-marker::after { opacity: 1; transform: scale(1); }
 
   @keyframes card-arrival {
     from { opacity: 0.55; transform: translateY(0.95rem); }
@@ -550,13 +621,30 @@ body { background: var(--backdrop); color: var(--ink); font-family: var(--font-t
     from { transform: translateY(-0.55rem); }
     to { transform: translateY(0); }
   }
+  @keyframes welcome-heading-out {
+    to { opacity: 0; transform: translateY(-0.4rem); }
+  }
   @keyframes seal-release {
     0% { opacity: 1; transform: translate(-50%, -50%); }
     37% { opacity: 0.92; transform: translate(-50%, -50%) scale(0.94); }
     100% { opacity: 0; transform: translate(-50%, -31%) rotate(-8deg) scale(0.86); }
   }
-  @keyframes flap-open { to { transform: rotateX(177deg); } }
-  @keyframes letter-rise { to { transform: translateY(-61%) rotate(-1deg); } }
+  @keyframes flap-open {
+    0% { transform: rotateX(0); z-index: 4; }
+    45% { z-index: 4; }
+    46%, 100% { z-index: 1; }
+    100% { transform: rotateX(172deg); }
+  }
+  @keyframes letter-rise {
+    0% { transform: translate3d(0, 0, 0) rotateX(0) scale(1); animation-timing-function: cubic-bezier(.25,.68,.3,1); }
+    66% { transform: translate3d(0, -109%, 0) rotateX(-5deg) scale(1); animation-timing-function: cubic-bezier(.2,.64,.25,1); }
+    100% { transform: translate3d(0, -115%, 24px) rotateX(0) scale(1.34); }
+  }
+  @keyframes letter-sheen {
+    0% { opacity: 0; transform: translateX(-75%); }
+    35% { opacity: 0.6; }
+    100% { opacity: 0; transform: translateX(75%); }
+  }
   @keyframes scratch-shimmer {
     0%, 67% { opacity: 0; transform: translateX(-75%); }
     73% { opacity: 0.78; }
@@ -605,5 +693,7 @@ body { background: var(--backdrop); color: var(--ink); font-family: var(--font-t
   .schedule-event-label { font-size: 14pt; }
   .schedule-list { margin-block: 1mm; }
   .closing { break-inside: avoid; }
-  .contact-link { min-height: 0; margin-top: 1mm; font-size: 15pt; text-decoration: none; }
+  .contact-line { margin-top: 1mm; }
+  .contact-name { font-size: 15pt; }
+  .contact-phone { min-height: 0; font-size: 11pt; text-decoration: none; }
 }

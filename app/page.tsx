@@ -52,8 +52,14 @@ function CeremonyDetails() {
   const mapsUrl = validatedMapsUrl(ceremony.mapsUrl);
   const startTime = formatLocalTime(ceremony.time);
   const endTime = formatLocalTime(ceremony.endTime);
+  const timeRange = startTime && (
+    <>
+      {startTime}
+      {endTime && <> – <span className="ceremony-end-time">{endTime}</span></>}
+    </>
+  );
   const rows = [
-    { label: certificate.time, value: startTime && (endTime ? `${startTime} – ${endTime}` : startTime) },
+    { label: certificate.time, value: timeRange },
     { label: certificate.venue, value: [ceremony.venueName, ceremony.fullAddress].filter(Boolean).join("\n") },
   ].filter(({ value }) => value);
 
@@ -136,7 +142,10 @@ export default function InvitationPage() {
           <Ornament />
           <footer className="closing">
             <p className="invitation-copy">{contact.label}</p>
-            <a className="contact-link" href={`tel:${phone}`}><span>{contact.phone}</span>{" "}<span>{contact.name}</span></a>
+            <address className="contact-line">
+              <span className="contact-name">{contact.name}</span>{" "}
+              <a className="contact-phone" href={`tel:${phone}`}>{contact.phone}</a>
+            </address>
             <GuestActions title={title + " | " + coupleNames} labels={actions} calendar={getCalendarDetails()} rsvp={reply} />
           </footer>
         </div>
