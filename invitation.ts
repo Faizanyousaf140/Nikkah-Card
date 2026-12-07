@@ -1,6 +1,6 @@
 const couple = {
   groom: "Raza",
-  bride: "ZUNAIRA",
+  bride: "Zunaira",
   initials: ["R", "Z"] as const,
 };
 
@@ -108,7 +108,11 @@ export const invitation = {
   openLabel: "Open invitation",
   scrollLabel: "Read the invitation",
   openingSound: "/audio/paper-opening.wav?v=2",
-  nasheed: null as Nasheed | null,
+  nasheed: {
+    title: "Wedding",
+    artist: "Muhammad Al Muqit",
+    sources: ["/audio/wedding-nasheed.m4a", "/audio/wedding-nasheed.mp3"],
+  } as Nasheed | null,
   soundLabels: { play: "Play nasheed", mute: "Mute nasheed" },
   greeting: "Dear {name} & Family",
   urdu: null as UrduCopy | null,

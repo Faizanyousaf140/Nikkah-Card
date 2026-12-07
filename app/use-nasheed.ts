@@ -11,7 +11,8 @@ export function useNasheed(
   paperSoundRef: RefObject<HTMLAudioElement | null>,
 ) {
   const timer = useRef(0);
-  const fade = useRef(0);
+  const fadeTimer = useRef(0);
+  const playback = useRef(0);
   const [playing, setPlaying] = useState(false);
   const [available, setAvailable] = useState(Boolean(track?.sources.length));
 
@@ -20,16 +21,18 @@ export function useNasheed(
     if (!audio) return;
     function pauseHidden() {
       if (document.hidden && audio) {
+        playback.current += 1;
         window.clearTimeout(timer.current);
-        cancelAnimationFrame(fade.current);
+        window.clearTimeout(fadeTimer.current);
         audio.pause();
         setPlaying(false);
       }
     }
     document.addEventListener("visibilitychange", pauseHidden);
     return () => {
+      playback.current += 1;
       window.clearTimeout(timer.current);
-      cancelAnimationFrame(fade.current);
+      window.clearTimeout(fadeTimer.current);
       document.removeEventListener("visibilitychange", pauseHidden);
       audio.pause();
     };
@@ -40,16 +43,16 @@ export function useNasheed(
   }
 
   function ramp(audio: HTMLAudioElement, target: number, duration: number, end?: () => void) {
-    cancelAnimationFrame(fade.current);
+    window.clearTimeout(fadeTimer.current);
     const start = audio.volume;
     const begin = performance.now();
-    const tick = (now: number) => {
-      const progress = Math.min((now - begin) / duration, 1);
+    const tick = () => {
+      const progress = Math.min((performance.now() - begin) / duration, 1);
       audio.volume = start + (target - start) * progress;
       if (progress === 1) end?.();
-      else fade.current = requestAnimationFrame(tick);
+      else fadeTimer.current = window.setTimeout(tick, 40);
     };
-    fade.current = requestAnimationFrame(tick);
+    tick();
   }
 
   function start(fromEnvelope: boolean) {
@@ -59,19 +62,22 @@ export function useNasheed(
       try { if (sessionStorage.getItem("baraat-nasheed-muted") === "true") return; } catch {}
     }
     window.clearTimeout(timer.current);
-    cancelAnimationFrame(fade.current);
+    window.clearTimeout(fadeTimer.current);
+    const request = ++playback.current;
     audio.volume = 0;
     audio.muted = fromEnvelope;
+    setPlaying(true);
     void audio.play().then(() => {
+      if (request !== playback.current) return;
       const fadeIn = () => {
-        if (audio.paused || document.hidden) return;
+        if (request !== playback.current || audio.paused || document.hidden) return;
         const paperSound = paperSoundRef.current;
         if (paperSound && !paperSound.paused && !paperSound.ended) {
           timer.current = window.setTimeout(fadeIn, 100);
           return;
         }
+        if (fromEnvelope) audio.currentTime = 0;
         audio.muted = false;
-        setPlaying(true);
         ramp(audio, 0.35, 2000);
       };
       if (fromEnvelope) timer.current = window.setTimeout(fadeIn, delay);
@@ -80,6 +86,8 @@ export function useNasheed(
         navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: track.artist });
       }
     }).catch((error: DOMException) => {
+      if (request !== playback.current) return;
+      setPlaying(false);
       if (error.name === "NotSupportedError") setAvailable(false);
     });
   }
@@ -87,7 +95,8 @@ export function useNasheed(
   function toggle() {
     const audio = audioRef.current;
     if (!audio) return;
-    if (playing || !audio.paused) {
+    if (playing) {
+      playback.current += 1;
       window.clearTimeout(timer.current);
       setPlaying(false);
       remember(true);
@@ -98,5 +107,5 @@ export function useNasheed(
     }
   }
 
-  return { start, toggle, playing, available, onError: () => setAvailable(false) };
+  return { start, toggle, playing, available, onError: () => { setPlaying(false); setAvailable(false); } };
 }

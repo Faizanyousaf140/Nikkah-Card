@@ -363,7 +363,6 @@ body { background: var(--backdrop); color: var(--ink); font-family: var(--font-t
   overflow-wrap: anywhere;
 }
 .couple-names span { display: block; }
-.groom-name { text-transform: uppercase; }
 
 @supports (background-clip: text) {
   .name-foil {

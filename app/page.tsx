@@ -132,7 +132,7 @@ export default function InvitationPage() {
             <p className="couple-names">
               <span className="name-foil">{couple.bride}</span>{" "}
               <span className="names-joiner">{namesJoiner}</span>{" "}
-              <span className="name-foil groom-name">{couple.groom}</span>
+              <span className="name-foil">{couple.groom}</span>
             </p>
             <p className="invitation-copy"><GuestText english={personalMessage} urdu={urdu?.personalMessage} /></p>
           </header>

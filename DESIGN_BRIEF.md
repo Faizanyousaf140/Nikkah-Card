@@ -1,6 +1,6 @@
 ﻿# Baraat invitation design brief
 
-Create a Baraat invitation for Raza and ZUNAIRA using the typography, ivory and gold paper, wine accents, roses, and interactive envelope of the supplied [reference invitation](https://nikkah-card-ten.vercel.app/). Keep the existing date reveal, paper sound, scroll-highlighted schedule, responsive layout, sharing, and print features.
+Create a Baraat invitation for Raza and Zunaira using the typography, ivory and gold paper, wine accents, roses, and interactive envelope of the supplied [reference invitation](https://nikkah-card-ten.vercel.app/). Keep the existing date reveal, paper sound, scroll-highlighted schedule, responsive layout, sharing, and print features.
 
 ## Wedding details
 
@@ -9,7 +9,7 @@ Create a Baraat invitation for Raza and ZUNAIRA using the typography, ivory and 
 | Invitation heading | Baraat Invitation |
 | Event | Baraat & Nikah Celebration |
 | Groom | Raza |
-| Bride | ZUNAIRA |
+| Bride | Zunaira |
 | Date | Friday, 19 March 2027 |
 | Hours | 8:00 PM – 10:00 PM, Pakistan Standard Time |
 | Venue | Kareem Palace Marquee, Satyana Road, Faisalabad |
@@ -26,11 +26,11 @@ With the blessings of Almighty Allah,
 
 cordially invite you to celebrate the wedding festivities of their beloved daughter
 
-**ZUNAIRA**
+**Zunaira**
 
 with
 
-**RAZA**
+**Raza**
 
 Join us as we celebrate their special day filled with love, happiness and blessings.
 
@@ -46,4 +46,4 @@ Friday, 19 March 2027
 
 ## Review
 
-Check the event information, mobile and desktop layouts, envelope and scratch interactions, Maps and contact links, Pakistan-time calendar details, and matching print and share versions. The spelling ZUNAIRA follows the supplied wedding details and invitation wording.
+Check the event information, mobile and desktop layouts, envelope and scratch interactions, Maps and contact links, Pakistan-time calendar details, and matching print and share versions. Use initial capitals for both names.

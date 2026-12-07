@@ -156,7 +156,9 @@ export default function InvitationEntrance({ children, title, groom, bride, open
       </div>
       {nasheed && (
         <>
-          <audio hidden preload="none" loop ref={nasheedRef} onError={music.onError}>
+          <audio hidden preload="none" loop ref={nasheedRef} onError={(event) => {
+            if (event.target === event.currentTarget) music.onError();
+          }}>
             {nasheed.sources.map((source) => <source key={source} src={source} />)}
           </audio>
           {opened && music.available && (

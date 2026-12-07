@@ -1,8 +1,8 @@
 # Baraat invitation
 
-A mobile-first Baraat and Nikah invitation for Raza and ZUNAIRA. The R & Z seal opens the envelope and takes guests to the verse, date, venue, schedule, and contact details. Guests can also scroll directly to the invitation. **Show date** is available alongside the scratch panel, and the printed card displays the date directly.
+A mobile-first Baraat and Nikah invitation for Raza and Zunaira. The R & Z seal opens the envelope and takes guests to the verse, date, venue, schedule, and contact details. Guests can also scroll directly to the invitation. **Show date** is available alongside the scratch panel, and the printed card displays the date directly.
 
-The short paper-opening sound plays once where the browser permits it. An envelope tap, scratch gesture, mouse press, or key press can start it when browser activation is required. An approved optional nasheed can be set in `invitation.nasheed` with an artist, title, and local audio paths. It starts only after a guest gesture and has a mute control.
+The short paper-opening sound plays once where the browser permits it. An envelope tap, scratch gesture, mouse press, or key press can start it when browser activation is required. The envelope also starts a 38-second recording of the closing blessings from Muhammad Al Muqit's *Wedding*. The nasheed fades in after the paper sound and has a mute control. The track and AAC and MP3 sources are configured in `invitation.nasheed`.
 
 ## Run locally
 
